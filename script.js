@@ -30,7 +30,7 @@ function updateDays() {
 updateDays();
 setInterval(updateDays, 60_000);
 
-// Animated count-up for bounty amount on first scroll into view (0 → 200M)
+// Animated count-up for bounty amount on first scroll into view (0 → 100M)
 const bountyEl = document.getElementById('bounty-amount');
 let counted = false;
 
@@ -43,10 +43,10 @@ const obs = new IntersectionObserver((entries) => {
       const tick = (now) => {
         const t = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
-        const val = Math.floor(200 * eased);
+        const val = Math.floor(100 * eased);
         bountyEl.textContent = val + 'M';
         if (t < 1) requestAnimationFrame(tick);
-        else bountyEl.textContent = '200M';
+        else bountyEl.textContent = '100M';
       };
       requestAnimationFrame(tick);
     }
@@ -56,7 +56,7 @@ const obs = new IntersectionObserver((entries) => {
 obs.observe(bountyEl);
 
 // Reward calculator — log scale slider from $10K to $10B market cap.
-// Reward = 20% of MC (bounty wallet holds 20% of supply).
+// Reward = 10% of MC (bounty wallet holds 10% of supply).
 const slider = document.getElementById('mc-slider');
 const mcEl = document.getElementById('calc-mc');
 const rewardEl = document.getElementById('calc-reward');
@@ -73,7 +73,7 @@ function updateCalc() {
   const v = +slider.value;
   // log scale: 10^4 ($10K) to 10^6 ($1M)
   const mc = Math.pow(10, 4 + (v / 100) * 2);
-  const reward = mc * 0.20;
+  const reward = mc * 0.10;
   mcEl.textContent = fmtUSD(mc);
   rewardEl.textContent = fmtUSD(reward);
 
